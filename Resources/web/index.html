@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-widget">
+
+<!-- ============ MASAÜSTÜ WIDGET'I ============ -->
+<section id="widget" aria-label="Bu ayın vizyonu">
+  <div class="aura"></div>
+  <div class="card" id="widgetCard" title="Vision Board'u açmak için tıkla">
+    <header class="w-head">
+      <span class="w-month" id="wMonth">Ocak</span>
+      <span class="w-year" id="wYear">2027</span>
+    </header>
+    <ul class="w-list" id="wList"></ul>
+    <footer class="w-foot">
+      <span class="w-dots" id="wDots"></span>
+      <span class="w-whisper" id="wWhisper">manifest ediliyor…</span>
+    </footer>
+  </div>
+  <div id="fx"></div>
+</section>
+
+<!-- ============ BÜYÜK PANO ============ -->
+<section id="board" aria-label="Vision Board">
+  <header class="topbar" id="dragBar">
+    <div class="brand">
+      <span class="brand-spark">✨</span>
+      <span class="brand-title">Vision Board</span>
+      <div class="year-nav">
+        <button class="icon-btn" id="prevYear" aria-label="Önceki yıl">‹</button>
+        <span id="yearLabel">2027</span>
+        <button class="icon-btn" id="nextYear" aria-label="Sonraki yıl">›</button>
+      </div>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsBtn" aria-label="Ayarlar" title="Ayarlar">⚙︎</button>
+      <button class="icon-btn close" id="closeBtn" aria-label="Kapat" title="Kapat (Esc)">✕</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Hedef ekle</h3>
+      <p class="hint">Bir kartı sürükleyip aya bırak ya da tıkla.</p>
+      <div class="palette" id="palette"></div>
+
+      <h3>Kendin yaz</h3>
+      <form id="quickForm" class="quick">
+        <div class="quick-row">
+          <button type="button" class="emoji-btn" id="quickEmoji">✨</button>
+          <input id="quickTitle" placeholder="Hayalini yaz…" maxlength="80" autocomplete="off">
+        </div>
+        <div class="quick-row">
+          <select id="quickMonth"></select>
+          <button type="submit" class="primary">Ekle</button>
+        </div>
+      </form>
+      <p class="hint small">İpucu: Bir fotoğrafı doğrudan bir ayın kartına sürükleyebilirsin.</p>
+    </aside>
+
+    <main class="months" id="months"></main>
+  </div>
+</section>
+
+<!-- ============ HEDEF PENCERESİ ============ -->
+<div class="modal-wrap" id="goalModal" hidden>
+  <form class="modal" id="goalForm">
+    <h2 id="goalModalTitle">Yeni hedef</h2>
+    <div class="g-top">
+      <button type="button" class="emoji-btn big" id="gEmoji">✨</button>
+      <div class="g-fields">
+        <input id="gTitle" placeholder="Hedefin" maxlength="80" required autocomplete="off">
+        <textarea id="gNote" rows="2" placeholder="Not (isteğe bağlı) — neden önemli, nasıl hissettirecek?" maxlength="300"></textarea>
+      </div>
+    </div>
+    <div class="g-photo" id="gPhotoBox">
+      <img id="gPhotoImg" alt="">
+      <div class="g-photo-actions">
+        <label class="ghost file-label">📷 Fotoğraf seç<input type="file" id="gPhotoInput" accept="image/*" hidden></label>
+        <button type="button" class="ghost" id="gPhotoRemove">Fotoğrafı kaldır</button>
+      </div>
+    </div>
+    <div class="g-row">
+      <label>Ay <select id="gMonth"></select></label>
+      <label class="check"><input type="checkbox" id="gDone"> Gerçekleşti 🌟</label>
+    </div>
+    <div class="g-actions">
+      <button type="button" class="danger ghost" id="gDelete">Sil</button>
+      <span class="spacer"></span>
+      <button type="button" class="ghost" id="gCancel">Vazgeç</button>
+      <button type="submit" class="primary">Kaydet</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ EMOJİ SEÇİCİ ============ -->
+<div class="popover" id="emojiPop" hidden></div>
+
+<!-- ============ AYARLAR ============ -->
+<div class="popover settings" id="settingsPop" hidden>
+  <h4>Widget'ta gösterilen ay</h4>
+  <label><input type="radio" name="wm" value="next"> Gelecek ay</label>
+  <label><input type="radio" name="wm" value="current"> Bu ay</label>
+  <h4>Boşta kalınca animasyon</h4>
+  <select id="idleSelect">
+    <option value="30">30 saniye sonra</option>
+    <option value="60">1 dakika sonra</option>
+    <option value="180">3 dakika sonra</option>
+    <option value="600">10 dakika sonra</option>
+    <option value="0">Kapalı</option>
+  </select>
+  <h4>Efektler</h4>
+  <label><input type="checkbox" id="fxToggle"> Fare üzerindeyken ışıltı ve uçuşan yazılar</label>
+  <h4>Uçuşan yazılar</h4>
+  <input id="wordsInput" maxlength="160" placeholder="manifest, 777" autocomplete="off" spellcheck="false">
+  <p class="hint small">Virgülle ayır. Fare kartın üzerindeyken rastgele biri süzülür.</p>
+  <h4>Görünüm</h4>
+  <div class="row">
+    <label><input type="radio" name="ap" value="system"> Sistem</label>
+    <label><input type="radio" name="ap" value="light"> Açık</label>
+    <label><input type="radio" name="ap" value="dark"> Koyu</label>
+  </div>
+  <h4>Renk teması <span class="theme-name" id="themeName"></span></h4>
+  <div class="swatches" id="themeSwatches"></div>
+  <label class="custom-color"><input type="color" id="customColor" class="swatch" title="Kendi rengini seç"> Kendi rengin</label>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
