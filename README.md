@@ -63,7 +63,7 @@ Gereksinim: macOS 12 Monterey veya sonrası. Girişte başlatma için macOS 13 v
 
 ### Yeni sürüm yayınlama
 
-`v` ile başlayan bir etiket gönderince GitHub Actions uygulamayı macOS'ta derler ve `VisionBoard.zip` dosyasını yeni bir Release'e ekler:
+GitHub'da **Releases → Draft a new release** sayfasında `v1.1` gibi `v` ile başlayan yeni bir etiket yazıp **Publish release**'e bas. GitHub Actions uygulamayı macOS'ta derler ve `VisionBoard.zip` dosyasını birkaç dakika içinde o Release'e ekler. Aynı işi Terminal'den etiket göndererek de yapabilirsin:
 
 ```bash
 git tag v1.1
