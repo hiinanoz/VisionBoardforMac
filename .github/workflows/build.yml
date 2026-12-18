@@ -1,9 +1,9 @@
 name: Build
 
+# GitHub'da yeni bir Release yayınlarken oluşturulan v* etiketi de bir "push" sayılır,
+# bu yüzden zip'i Release'e eklemek için ayrı bir tetikleyiciye gerek yok.
 on:
   push:
-  release:
-    types: [published]   # GitHub'da elle yayınlanan Release'e de zip eklenir
   workflow_dispatch:
 
 permissions:
@@ -27,8 +27,7 @@ jobs:
         with:
           name: VisionBoard
           path: build/VisionBoard.zip
-      # "v1.0" gibi bir etiket gönderildiğinde ya da GitHub'da bir Release yayınlandığında
-      # zip'i o Release'e ekler (Release yoksa oluşturur).
+      # "v1.0" gibi bir etiket geldiğinde zip'i o Release'e ekler (Release yoksa oluşturur).
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
