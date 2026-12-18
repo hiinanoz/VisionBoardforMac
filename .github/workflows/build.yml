@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write   # yalnızca v* etiketlerinde Release oluşturmak için
 
+# Aynı etiket için gelen çalıştırmalar (etiket + Release olayı) sırayla çalışsın.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: macos-latest
